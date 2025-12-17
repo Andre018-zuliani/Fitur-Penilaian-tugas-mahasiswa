@@ -1,0 +1,62 @@
+{{ define "grade_page" }} {{ template "base" . }}
+<main class="container">
+  <h2>Halaman Penilaian</h2>
+
+  <!-- Form upload PDF -->
+  <section style="margin: 16px 0; padding: 12px; border: 1px solid #ccc">
+    <h3>Upload File untuk Penilaian</h3>
+    <form
+      action="/user/submit-assignment"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <label for="assignment_id">Pilih Tugas:</label>
+      <select id="assignment_id" name="assignment_id" required>
+        {{ range .Assignments }}
+        <option value="{{ .ID }}">{{ .Title }}</option>
+        {{ end }}
+      </select>
+
+      <label style="margin-left: 12px">File (PDF/DOCX):</label>
+      <input type="file" name="file" required />
+      <button type="submit" style="margin-left: 12px">Kumpulkan</button>
+    </form>
+  </section>
+
+  <!-- Tabel daftar pengumpulan -->
+  <h3>Daftar Pengumpulan</h3>
+  {{ if .Submissions }}
+  <table border="1" style="width: 100%; border-collapse: collapse">
+    <thead>
+      <tr>
+        <th>Mahasiswa</th>
+        <th>Judul Tugas</th>
+        <th>File</th>
+        <th>Status</th>
+        <th>Nilai</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Submissions }}
+      <tr>
+        <td>{{ .StudentName }}</td>
+        <td>{{ .AssignmentTitle }}</td>
+        <td><a href="{{ .FileURL }}" target="_blank">Lihat</a></td>
+        <td>{{ .Status }}</td>
+        <td>{{ if .Grade }}{{ .Grade }}{{ else }}-{{ end }}</td>
+        <td>
+          <a
+            href="/user/grade-form?student_id={{ .StudentID }}&assignment_id={{ .AssignmentID }}"
+            >Beri Nilai</a
+          >
+        </td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ else }}
+  <p>Belum ada pengumpulan.</p>
+  {{ end }}
+</main>
+{{ template "footer" . }} {{ template "lastfooter" . }} {{ end }}

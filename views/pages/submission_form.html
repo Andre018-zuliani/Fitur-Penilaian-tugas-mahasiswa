@@ -1,0 +1,20 @@
+{{ define "submission_form" }} {{ template "base" . }}
+<main class="container">
+  <h2>Form Pengumpulan Tugas</h2>
+  <h3>{{ .Assignment.Title }}</h3>
+  <p><strong>Deskripsi:</strong> {{ .Assignment.Description }}</p>
+  <p>
+    <strong>Deadline:</strong> {{ (.Assignment.Deadline.Format "2006-01-02 15:04") }}
+  </p>
+  <form
+    action="/user/submit-assignment"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <input type="hidden" name="assignment_id" value="{{ .Assignment.ID }}" />
+    <label for="file">Upload File</label><br />
+    <input type="file" id="file" name="file" required /><br /><br />
+    <button type="submit">Kumpulkan</button>
+  </form>
+</main>
+{{ template "footer" . }} {{ template "lastfooter" . }} {{ end }}

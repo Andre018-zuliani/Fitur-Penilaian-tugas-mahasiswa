@@ -1,0 +1,10 @@
+{{ define "home" }} {{ template "base" . }}
+<main class="container">
+  <h2>Selamat datang</h2>
+  <p>
+    Silakan pilih menu:
+    <a href="/user/assignments">Daftar Tugas</a> atau
+    <a href="/user/grade">Penilaian</a>.
+  </p>
+</main>
+{{ template "footer" . }} {{ template "lastfooter" . }} {{ end }}

@@ -1,0 +1,36 @@
+{{ define "assignment" }} {{ template "base" . }}
+
+<main class="container">
+  <h2>Daftar Tugas</h2>
+
+  {{ if .Assignments }}
+  <table border="1" style="width: 100%; border-collapse: collapse">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Judul</th>
+        <th>Deskripsi</th>
+        <th>Deadline</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range $index, $assignment := .Assignments }}
+      <tr>
+        <td>{{ add $index 1 }}</td>
+        <td>{{ $assignment.Title }}</td>
+        <td>{{ $assignment.Description }}</td>
+        <td>{{ $assignment.Deadline.Format "02 Jan 2006 15:04" }}</td>
+        <td>
+          <a href="/user/penilaian">Penilaian</a>
+        </td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ else }}
+  <p>Belum ada tugas.</p>
+  {{ end }}
+</main>
+
+{{ template "footer" . }} {{ template "lastfooter" . }} {{ end }}

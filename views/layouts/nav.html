@@ -1,0 +1,12 @@
+{{ define "nav" }}
+<nav>
+  <div class="left">
+    <h1>Manajemen Tugas</h1>
+    <a href="/user/assignments">Tugas</a>
+    <a href="/user/grade">Penilaian</a>
+  </div>
+  <form action="/logout" method="POST">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+{{ end }}

@@ -1,0 +1,16 @@
+{{ define "grade_form" }} {{ template "base" . }}
+<main class="container">
+  <h2>Form Penilaian</h2>
+  <p><strong>Mahasiswa:</strong> {{ .StudentName }}</p>
+  <p><strong>Tugas:</strong> {{ .AssignmentTitle }}</p>
+  <p><a href="{{ .Submission.FileURL }}" target="_blank">Lihat File</a></p>
+
+  <form action="/user/grade-submission" method="POST">
+    <input type="hidden" name="student_id" value="{{ .StudentID }}" />
+    <input type="hidden" name="assignment_id" value="{{ .AssignmentID }}" />
+    <label>Nilai (0-100):</label>
+    <input type="number" name="grade" min="0" max="100" required />
+    <button type="submit">Simpan Nilai</button>
+  </form>
+</main>
+{{ template "footer" . }} {{ template "lastfooter" . }} {{ end }}

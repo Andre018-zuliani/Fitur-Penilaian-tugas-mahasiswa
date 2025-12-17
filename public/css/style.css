@@ -1,0 +1,40 @@
+nav {
+  background-color: #003d82;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .left {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+nav h1 {
+  color: white;
+  margin: 0;
+  font-size: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav button {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
